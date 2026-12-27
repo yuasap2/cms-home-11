@@ -26,7 +26,9 @@ Route::post('/login',[LoginController::class,'login'])->name('login.submit');
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-Route::get('/admin',function() {return view('admin.index');})->name('admin.index');
+Route::get('/admin',function() {
+    return view('admin.index');
+    })->middleware('auth')->name('admin.index');
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
