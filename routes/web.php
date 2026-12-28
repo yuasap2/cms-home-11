@@ -41,10 +41,15 @@ Route::get('/inquiry/{id}', [HomeController::class, 'inquiry'])->name('inquiry')
 Route::get('/inquiry/{id}/edit', [HomeController::class, 'inquiry'])->name('inquiry.edit');
 Route::put('/inquiry/{id}', [HomeController::class, 'updateInquiry'])->name('inquiry.update');
 
-Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+Route::middleware('auth')->group(function () {
 
-Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
 
-Route::get('/user', [UserController::class, 'index'])->name('user.index');
-Route::post('/user/store', [UserController::class, 'store'])->name('user.store');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
+
+    Route::get('/user', [UserController::class, 'index'])->name('user.index');
+
+    Route::post('/user/store', [UserController::class, 'store'])->name('user.store');
+
+});
 // Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('user.edit');

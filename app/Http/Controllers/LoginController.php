@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Attributes\Middleware;
+use Illuminate\Http\RedirectResponse;
 
 class LoginController extends Controller
 {
@@ -42,9 +42,21 @@ class LoginController extends Controller
             return redirect()->intended(route('admin.index'));
         }
 
+
         // 認証に失敗した場合は、ログインページにリダイレクトする
         return back()->withErrors([
             'email' => 'ログイン情報が正しくありません。メールアドレスかパスワードが間違いないかご確認ください。',
         ])->onlyInput('email');
     }
+
+     public function logout(Request $request): RedirectResponse
+        {
+            Auth::logout();
+
+            $request->session()->invalidate();
+
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login');
+        }
 }

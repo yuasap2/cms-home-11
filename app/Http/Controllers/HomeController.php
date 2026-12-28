@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Contacts;
 use App\Models\Inquiry;
 
@@ -72,19 +70,5 @@ class HomeController extends Controller
         return redirect()->route('inquiry.index')->with('success', '更新しました');
     }
 
-    
-    /**
-     * ユーザーをアプリケーションからログアウトさせる
-     */
-    public function logout(Request $request): RedirectResponse
-    {
-        Auth::logout();
-
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
-
-        return redirect('/');
-    }
 
 }

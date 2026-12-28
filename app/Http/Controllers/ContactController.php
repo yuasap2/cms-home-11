@@ -2,49 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\ContactRequest;
 use App\Models\Contacts;
 
 class ContactController extends Controller
 {
+    // お問い合わせ入力画面
     public function index()
     {
         return view('contact.index');
     }
 
-    public function confirm(Request $request)
+    // お問い合わせ確認画面
+    public function confirm(ContactRequest $request)
     {
-        $validated = $request->validate([
-            'company' => 'required|string|max:20',
-            'name' => 'required|string|max:20',
-            'phone' => 'required|regex:/^[0-9-]+$/',
-            'mail' => 'required|email',
-            'birthday' => 'required',
-            'sex' => 'required',
-            'job' => 'required',
-            'contact' => 'required|string',
-        ]);
-        $contact = Contacts::create($validated); // createを使うなら fillable が必要
+        $validated = $request->validated();
         
         return view('contact.confirm',compact('validated'));
 
     }
 
-    public function send(Request $request)
+    // お問い合わせ送信処理
+    public function send(ContactRequest $request)
     {
-        $contact = new Contacts();
-        $contact->company = $request->company;
-        $contact->name = $request->name;
-        $contact->phone = $request->phone;
-        $contact->mail = $request->mail;
-        $contact->birthday = $request->birthday;
-        $contact->sex = $request->sex;
-        $contact->job = $request->job;
-        $contact->contact = $request->contact;
-        $contact->save();
+        $contact = Contacts::create($request->validated());
         
-        return view('contact.send',['contact' => $contact]);
+        return view('contact.send',compact('contact'));
     }
 
 }

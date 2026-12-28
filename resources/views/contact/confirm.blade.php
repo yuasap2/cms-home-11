@@ -45,3 +45,4 @@
            <button type="button" class="submitButton" onclick="history.back()">戻る</button>
         </div>
     </section>
+@endsection
