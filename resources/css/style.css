@@ -532,3 +532,13 @@ body.sidebar-shrunk .rightContents {
     width: 100%;
     margin: 0;
 }
+
+/* 会員一覧の表示幅 */
+.rightContents > .contentsArea:has(.memberTable) {
+    max-width: 1400px;
+}
+
+/* 会員一覧のテーブル */
+.memberTable table {
+    width: 100%;
+}

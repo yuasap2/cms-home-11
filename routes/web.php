@@ -47,7 +47,7 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/users/{user}', [UserController::class, 'update'])->name('user.update');
 
-    Route::get('/user', [UserController::class, 'index'])->name('user.index');
+    Route::redirect('/user', '/account')->name('user.index');
 
     Route::post('/user/store', [UserController::class, 'store'])->name('user.store');
 
